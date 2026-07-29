@@ -15,7 +15,7 @@ public class LendService {
         // TODO: exception para Book
         
         if (destinatary.getBooks().size() >= destinatary.getMaxBooks()) {
-            System.out.println(destinatary.getName() + " nao pode mais alugar livro");
+            System.out.println(destinatary.getName() + " não pode mais alugar livro");
             return;
         }
 
@@ -29,6 +29,36 @@ public class LendService {
      * @param book
      */
     public void lendBookFromAnotherUser(User origin, User destinatary, Book book){
+        // TODO: exception para User
+        // TODO: exception para Book
 
+        if(destinatary.getBooks().size() >= destinatary.getMaxBooks()){
+            System.out.println(destinatary.getName() + " não pode mais alugar livro");
+            return;
+        }
+
+        if(origin.getBooks().isEmpty()){
+            System.out.println(origin.getName() + " não possui livros para alugar/emprestar");
+        }
+
+        origin.getBooks().remove(book);
+        destinatary.getBooks().add(book);
+    }
+
+
+    /**
+     * função para devolver um livro
+     * @param user
+     * @param book
+     */
+    public void returnBookToLibrary(User user, Book book) {
+        // TODO: exception para User
+        // TODO: exception para Book
+
+        if(user.getBooks().isEmpty()){
+            System.out.println(user.getName() + " não possui livros para desolver");
+        }
+
+        user.getBooks().remove(book);
     }
 }

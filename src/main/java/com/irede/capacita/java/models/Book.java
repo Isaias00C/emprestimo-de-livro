@@ -13,6 +13,14 @@ public class Book {
         this.stock = stock;
     }
 
+    @Override
+    public String toString() {
+        return "Book [title=" + title + ", author=" + author + ", isAvaliable=" + isAvaliable + ", stock=" + stock
+                + "]";
+    }
+
+
+
     public String getTitle() {
         return title;
     }
