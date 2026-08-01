@@ -2,8 +2,11 @@ package com.irede.capacita.java;
 
 import java.util.Scanner;
 
+import com.irede.capacita.java.controllers.UserController;
+
 public class Main {
     static Scanner sc = new Scanner(System.in);
+    static UserController controller = new UserController();
     
     public static void main(String[] args) {
         System.out.println("------BIBLIOTECA------");
@@ -67,6 +70,9 @@ public class Main {
     }
 
     private static void lendBookByLibrary() {
+        System.out.print("Titulo do Livro: ");
+        String title = sc.nextLine();
         
+
     }
 }
