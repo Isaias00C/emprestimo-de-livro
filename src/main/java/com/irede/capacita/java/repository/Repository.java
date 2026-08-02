@@ -18,5 +18,17 @@ public class Repository{
         return bookRepo.get(title);
     }
 
-    
+    public Boolean addBookOnLibrary(String title, String author){
+        if(title.isEmpty() || author.isEmpty() || title == null || author == null) return false;
+        if(userRepo.containsKey(title)){
+            // TODO: cabe um exception aqui 
+
+            System.out.println("Ja ha um livro com esse titulo");
+            return false;
+        }
+        
+        Book book = new Book(title, author, true, 100);
+        bookRepo.put(title, book);
+        return true;
+    }
 }

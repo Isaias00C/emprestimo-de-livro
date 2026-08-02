@@ -3,10 +3,16 @@ package com.irede.capacita.java;
 import java.util.Scanner;
 
 import com.irede.capacita.java.controllers.UserController;
+import com.irede.capacita.java.models.User;
+import com.irede.capacita.java.repository.Repository;
+import com.irede.capacita.java.models.Student;
+import com.irede.capacita.java.models.Book;
+import com.irede.capacita.java.models.Professor;
 
 public class Main {
     static Scanner sc = new Scanner(System.in);
     static UserController controller = new UserController();
+    static Repository repo = new Repository();
     
     public static void main(String[] args) {
         System.out.println("------BIBLIOTECA------");
@@ -16,8 +22,19 @@ public class Main {
         int role = sc.nextInt();
         sc.nextLine(); // pega o buffer
 
+        
+        System.out.print("Nome: ");
+        String name = sc.nextLine();
         System.out.print("Email (Ex.: joao@email.com): ");
         String email = sc.nextLine();
+
+        User root;
+
+        if(role == 1){
+            root = new Student(name, email);
+        }else {
+            root = new Professor(name, email);
+        }
 
         while (true) {
             System.out.println("------MENU------");
@@ -32,47 +49,55 @@ public class Main {
             int choice = sc.nextInt();
 
             switch(choice){
-                case 1 -> lendBookByLibrary();
-                case 2 -> lendBookByAnotherUser();
-                case 3 -> returnBookToLibrary();
-                case 4 -> returnAllBooks();
-                case 5 -> getStatusByEmail();
-                case 6 -> switchAccount();
+                case 1 -> lendBookByLibrary(root);
+                case 2 -> lendBookByAnotherUser(root);
+                case 3 -> returnBookToLibrary(root);
+                case 4 -> returnAllBooks(root);
+                case 5 -> getStatusByEmail(root);
+                case 6 -> CreateBook();
+                case 7 -> switchAccount(root);
                 case 0 -> { return; }
                 default -> { return; }
             }
         }
     }
 
-    private static Object switchAccount() {
+    private static void CreateBook() {
+        System.out.print("Titulo do livro: ");
+        String title = sc.nextLine();
+        System.out.print("Autor do Livro: ");
+        String author = sc.nextLine();
+        repo.addBookOnLibrary(title, author);
+    }
+
+    private static void switchAccount(User root) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'switchAccount'");
     }
 
-    private static Object getStatusByEmail() {
+    private static void getStatusByEmail(User root) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getStatusByEmail'");
     }
 
-    private static Object returnAllBooks() {
+    private static void returnAllBooks(User root) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'returnAllBooks'");
     }
 
-    private static Object returnBookToLibrary() {
+    private static void returnBookToLibrary(User root) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'returnBookToLibrary'");
     }
 
-    private static Object lendBookByAnotherUser() {
+    private static void lendBookByAnotherUser(User root) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'lendBookByAnotherUser'");
     }
 
-    private static void lendBookByLibrary() {
+    private static void lendBookByLibrary(User root) {
         System.out.print("Titulo do Livro: ");
         String title = sc.nextLine();
         
-
     }
 }

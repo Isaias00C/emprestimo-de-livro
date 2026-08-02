@@ -6,7 +6,7 @@ public class Book {
     private Boolean isAvaliable;
     private int stock;
 
-    Book(String title, String author, Boolean isAvaliable, int stock){
+    public Book(String title, String author, Boolean isAvaliable, int stock){
         this.title = title;
         this.author = author;
         this.isAvaliable = isAvaliable;
