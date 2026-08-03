@@ -4,22 +4,17 @@ public class Book {
     private String title;
     private String author;
     private Boolean isAvaliable;
-    private int stock;
 
-    public Book(String title, String author, Boolean isAvaliable, int stock){
+    public Book(String title, String author){
         this.title = title;
         this.author = author;
-        this.isAvaliable = isAvaliable;
-        this.stock = stock;
+        this.isAvaliable = true;
     }
 
     @Override
     public String toString() {
-        return "Book [title=" + title + ", author=" + author + ", isAvaliable=" + isAvaliable + ", stock=" + stock
-                + "]";
+        return "Book [title=" + title + ", author=" + author + "]";
     }
-
-
 
     public String getTitle() {
         return title;
@@ -43,13 +38,5 @@ public class Book {
 
     public void setIsAvaliable(Boolean isAvaliable) {
         this.isAvaliable = isAvaliable;
-    }
-
-    public int getStock() {
-        return stock;
-    }
-
-    public void setStock(int stock) {
-        this.stock = stock;
     }
 }

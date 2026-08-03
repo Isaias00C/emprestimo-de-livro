@@ -32,29 +32,32 @@ public class Main {
 
         if(role == 1){
             root = new Student(name, email);
+            repo.addUserToRepo(root, email);
         }else {
             root = new Professor(name, email);
+            repo.addUserToRepo(root, email);
         }
 
         while (true) {
             System.out.println("------MENU------");
-            System.out.println("1. Pegar livro emprestado. ");
-            System.out.println("2. Pegar livro emprestado de outra pessoa. ");
-            System.out.println("3. Devolver livro. ");
-            System.out.println("4. Devolver todos os livros. ");
-            System.out.println("5. Ver status. ");
-            System.out.println("6. Trocar de conta. ");
+            System.out.println("1. Adicionar livro à biblioteca. ");
+            System.out.println("2. Pegar livro emprestado. ");
+            System.out.println("3. Pegar livro emprestado de outra pessoa. ");
+            System.out.println("4. Devolver livro. ");
+            System.out.println("5. Devolver todos os livros. ");
+            System.out.println("6. Ver status. ");
+            System.out.println("7. Trocar de conta. ");
             System.out.println("0. Sair. ");
             
             int choice = sc.nextInt();
 
             switch(choice){
-                case 1 -> lendBookByLibrary(root);
-                case 2 -> lendBookByAnotherUser(root);
-                case 3 -> returnBookToLibrary(root);
-                case 4 -> returnAllBooks(root);
-                case 5 -> getStatusByEmail(root);
-                case 6 -> CreateBook();
+                case 1 -> CreateBook();
+                case 2 -> lendBookByLibrary(root);
+                case 3 -> lendBookByAnotherUser(root);
+                case 4 -> returnBookToLibrary(root);
+                case 5 -> returnAllBooks(root);
+                case 6 -> getStatusByEmail(root);
                 case 7 -> switchAccount(root);
                 case 0 -> { return; }
                 default -> { return; }
@@ -71,8 +74,21 @@ public class Main {
     }
 
     private static void switchAccount(User root) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'switchAccount'");
+        System.out.print("Nome: ");
+        String name = sc.nextLine();
+        System.out.print("E-mail: ");
+        String email = sc.nextLine();
+        
+        System.out.print("1. Professor / 2. Aluno: ");
+        int choice = sc.nextInt();
+
+        if(choice == 1){
+            root = new Professor(name, email);
+        }else if(choice == 2){
+            root = new Student(name, email);
+        }
+
+        repo.addUserToRepo(root, email);
     }
 
     private static void getStatusByEmail(User root) {
@@ -110,7 +126,7 @@ public class Main {
     private static void lendBookByLibrary(User root) {
         System.out.print("Titulo do Livro: ");
         String title = sc.nextLine();
-        
+
         Book book = repo.findBookByTitle(title);
 
         controller.lendBookToUser(root, book);

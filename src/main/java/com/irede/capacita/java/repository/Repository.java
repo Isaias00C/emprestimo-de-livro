@@ -27,8 +27,21 @@ public class Repository{
             return false;
         }
         
-        Book book = new Book(title, author, true, 100);
+        Book book = new Book(title, author);
         bookRepo.put(title, book);
+        return true;
+    }
+
+    public Boolean addUserToRepo(User user, String email){
+        if(user == null || email.isEmpty() || email == null){
+            return false;
+        }
+        if(userRepo.containsKey(email)){
+            System.out.println("Já há um usuário com esse e-mail");
+            return false;
+        }
+
+        userRepo.put(email, user);
         return true;
     }
 }
