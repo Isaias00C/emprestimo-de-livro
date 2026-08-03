@@ -30,4 +30,8 @@ public class UserController {
     public void returnBookToLibrary(User user, Book book){
         service.returnBookToLibrary(user, book);
     }
+    
+    public void getUserStatus(User user){
+        user.toString();
+    }
 }

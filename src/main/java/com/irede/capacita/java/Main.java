@@ -76,8 +76,7 @@ public class Main {
     }
 
     private static void getStatusByEmail(User root) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getStatusByEmail'");
+        controller.getUserStatus(root);
     }
 
     private static void returnAllBooks(User root) {
@@ -86,18 +85,34 @@ public class Main {
     }
 
     private static void returnBookToLibrary(User root) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'returnBookToLibrary'");
+        System.out.print("Titulo do livro que será devolvido: ");
+        String title = sc.nextLine();
+        
+        Book book = repo.findBookByTitle(title);
+
+        controller.returnBookToLibrary(root, book);
     }
 
     private static void lendBookByAnotherUser(User root) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'lendBookByAnotherUser'");
+        System.out.print("Email do destinatário do livro: ");
+        String email = sc.nextLine();
+
+        User destinatary = repo.findUserByEmail(email);
+
+        System.out.print("Titulo do livro: ");
+        String title = sc.nextLine();
+
+        Book book = repo.findBookByTitle(title);
+
+        controller.lendBookToUser(root, destinatary, book);
     }
 
     private static void lendBookByLibrary(User root) {
         System.out.print("Titulo do Livro: ");
         String title = sc.nextLine();
         
+        Book book = repo.findBookByTitle(title);
+
+        controller.lendBookToUser(root, book);
     }
 }
