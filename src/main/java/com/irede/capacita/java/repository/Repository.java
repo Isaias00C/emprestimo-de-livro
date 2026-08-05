@@ -37,6 +37,8 @@ public class Repository{
             return false;
         }
         if(userRepo.containsKey(email)){
+            // TODO: cabe uma exception aqui para verificar se ja ha um usuario usando esse email
+            
             System.out.println("Já há um usuário com esse e-mail");
             return false;
         }
