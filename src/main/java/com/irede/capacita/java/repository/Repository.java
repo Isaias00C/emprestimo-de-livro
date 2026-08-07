@@ -3,6 +3,10 @@ package com.irede.capacita.java.repository;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.irede.capacita.java.exceptions.EmailAlreadyExistsException;
+import com.irede.capacita.java.exceptions.TitleAlreadyExistsException;
+import com.irede.capacita.java.exceptions.validators.NullBookValidator;
+import com.irede.capacita.java.exceptions.validators.NullUserValidator;
 import com.irede.capacita.java.models.Book;
 import com.irede.capacita.java.models.User;
 
@@ -18,32 +22,38 @@ public class Repository{
         return bookRepo.get(title);
     }
 
-    public Boolean addBookOnLibrary(String title, String author){
-        if(title.isEmpty() || author.isEmpty() || title == null || author == null) return false;
-        if(userRepo.containsKey(title)){
-            // TODO: cabe um exception aqui 
+    public void addBookOnLibrary(String title, String author){
+        try{
+            if(title.isEmpty() || author.isEmpty() || title == null || author == null) {
+                throw new IllegalArgumentException("título e autor não podem ser vazios");
+            }
+            if(bookRepo.containsKey(title)){
+                throw new TitleAlreadyExistsException(title);
 
-            System.out.println("Ja ha um livro com esse titulo");
-            return false;
-        }
+            }
+            Book book = new Book(title, author);
         
-        Book book = new Book(title, author);
-        bookRepo.put(title, book);
-        return true;
+            NullBookValidator.validator(book);
+            bookRepo.put(title, book);
+        }catch (RuntimeException e){
+            System.out.println(e.getMessage());
+        }
     }
 
-    public Boolean addUserToRepo(User user, String email){
-        if(user == null || email.isEmpty() || email == null){
-            return false;
-        }
-        if(userRepo.containsKey(email)){
-            // TODO: cabe uma exception aqui para verificar se ja ha um usuario usando esse email
-            
-            System.out.println("Já há um usuário com esse e-mail");
-            return false;
-        }
+    public void addUserToRepo(User user, String email){
+        try{
+            NullUserValidator.validator(user);
+            if(email.isEmpty() || email == null){
+                throw new IllegalArgumentException("email não pode ser vazio");
+            }
+            if(userRepo.containsKey(email)){
+                throw new EmailAlreadyExistsException(email);
+            }
+            userRepo.put(email, user);
 
-        userRepo.put(email, user);
-        return true;
+        }catch(RuntimeException e){
+            System.out.println(e.getMessage());
+            
+        }
     }
 }
